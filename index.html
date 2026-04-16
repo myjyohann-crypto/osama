@@ -1,0 +1,2172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Undercover Pro - Red City Edition</title>
+
+    <!-- Google Fonts fallback + font face locale si "Slash Signature" existe sur l'appareil -->
+    <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)" />
+    <link rel="preconnect" href="[fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin />
+    <link
+        href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap)"
+        rel="stylesheet"
+    />
+
+    <style>
+        /* =========================================================
+           FONTES
+        ========================================================= */
+        @font-face {
+            font-family: "Slash Signature";
+            src: local("Slash Signature"), local("SlashSignature");
+            font-display: swap;
+        }
+
+        /* =========================================================
+           VARIABLES GLOBALES
+        ========================================================= */
+        :root {
+            --bg-black: #050505;
+            --bg-soft: #0b0b0d;
+            --bg-panel: rgba(10, 10, 10, 0.75);
+            --bg-panel-2: rgba(25, 8, 8, 0.84);
+
+            --red-1: #ff1e2d;
+            --red-2: #d90429;
+            --red-3: #8b000f;
+            --red-4: #ff5a5f;
+            --red-5: #ffb3b8;
+
+            --white-1: #ffffff;
+            --white-2: #f5f5f5;
+            --white-3: #d8d8d8;
+            --white-4: #a9a9a9;
+
+            --black-1: #000000;
+            --black-2: #111111;
+            --black-3: #1b1b1b;
+            --black-4: #202020;
+
+            --border-soft: rgba(255, 255, 255, 0.08);
+            --border-red: rgba(255, 30, 45, 0.35);
+            --glow-red: 0 0 10px rgba(255, 30, 45, 0.35), 0 0 30px rgba(255, 30, 45, 0.15);
+            --glow-red-strong: 0 0 18px rgba(255, 30, 45, 0.65), 0 0 48px rgba(255, 30, 45, 0.3);
+
+            --shadow-deep: 0 18px 40px rgba(0, 0, 0, 0.45);
+            --shadow-panel: 0 16px 50px rgba(0, 0, 0, 0.5);
+
+            --radius-xl: 30px;
+            --radius-lg: 24px;
+            --radius-md: 18px;
+            --radius-sm: 14px;
+
+            --transition-fast: 0.18s ease;
+            --transition-mid: 0.32s ease;
+            --transition-slow: 0.6s ease;
+
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        /* =========================================================
+           RESET
+        ========================================================= */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: var(--bg-black);
+            color: var(--white-1);
+            font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        body {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            overflow: hidden;
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+        /* =========================================================
+           BACKGROUND VILLE ROUGE SOMBRE
+        ========================================================= */
+        .city-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 50% 20%, rgba(255, 40, 40, 0.16), transparent 30%),
+                radial-gradient(circle at 80% 10%, rgba(255, 0, 43, 0.10), transparent 25%),
+                radial-gradient(circle at 15% 15%, rgba(255, 90, 95, 0.08), transparent 25%),
+                linear-gradient(180deg, #160607 0%, #090909 45%, #030303 100%);
+        }
+
+        .city-bg::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.55) 40%, rgba(0, 0, 0, 0.15) 100%);
+            z-index: 1;
+        }
+
+        .city-grid {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background:
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 36px 36px;
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,0.15), rgba(0,0,0,0.65));
+            opacity: 0.45;
+        }
+
+        .city-haze {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background:
+                radial-gradient(circle at 50% 100%, rgba(255, 0, 0, 0.12), transparent 35%),
+                radial-gradient(circle at 30% 80%, rgba(255, 40, 40, 0.08), transparent 30%),
+                radial-gradient(circle at 70% 75%, rgba(255, 60, 60, 0.07), transparent 28%);
+            filter: blur(18px);
+            animation: hazeMove 12s ease-in-out infinite alternate;
+        }
+
+        @keyframes hazeMove {
+            0% { transform: translateY(0px) scale(1); }
+            100% { transform: translateY(-8px) scale(1.03); }
+        }
+
+        .city-skyline {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 46%;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .building-layer {
+            position: absolute;
+            bottom: 0;
+            left: -3%;
+            width: 106%;
+            height: 100%;
+            display: flex;
+            align-items: flex-end;
+            gap: 0.4%;
+        }
+
+        .building {
+            position: relative;
+            flex: 1;
+            min-width: 18px;
+            background: linear-gradient(180deg, #120606 0%, #060606 100%);
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            box-shadow: inset 0 0 30px rgba(255, 0, 0, 0.03);
+        }
+
+        .building::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                repeating-linear-gradient(
+                    to bottom,
+                    transparent 0 12px,
+                    rgba(255,255,255,0.015) 12px 13px
+                ),
+                repeating-linear-gradient(
+                    to right,
+                    transparent 0 10px,
+                    rgba(255,255,255,0.018) 10px 11px
+                );
+            opacity: 0.35;
+        }
+
+        .building::after {
+            content: "";
+            position: absolute;
+            inset: 8% 16% 10% 16%;
+            background:
+                radial-gradient(circle at 20% 15%, rgba(255,50,50,0.28), transparent 8%),
+                radial-gradient(circle at 60% 35%, rgba(255,255,255,0.12), transparent 6%),
+                radial-gradient(circle at 40% 60%, rgba(255,30,45,0.18), transparent 7%),
+                radial-gradient(circle at 70% 80%, rgba(255,255,255,0.08), transparent 5%);
+            opacity: 0.8;
+            filter: blur(1px);
+        }
+
+        .layer-back .building {
+            background: linear-gradient(180deg, #170708 0%, #080808 100%);
+            opacity: 0.45;
+            filter: blur(1px);
+        }
+
+        .layer-mid .building {
+            opacity: 0.72;
+        }
+
+        .layer-front .building {
+            opacity: 1;
+            box-shadow:
+                inset 0 0 22px rgba(255, 0, 0, 0.06),
+                0 -4px 24px rgba(255, 0, 0, 0.04);
+        }
+
+        .layer-back {
+            transform: translateY(8px) scale(1.01);
+        }
+
+        .layer-mid {
+            transform: translateY(2px) scale(1.005);
+        }
+
+        .layer-front {
+            transform: translateY(0px);
+        }
+
+        .city-floor-glow {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 28%;
+            z-index: 4;
+            background:
+                linear-gradient(to top, rgba(255, 10, 30, 0.18), transparent 50%),
+                linear-gradient(to top, rgba(255, 255, 255, 0.03), transparent 35%);
+            filter: blur(14px);
+        }
+
+        .scanline {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: -12%;
+            height: 18%;
+            z-index: 5;
+            background: linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0),
+                rgba(255, 40, 40, 0.12),
+                rgba(255, 255, 255, 0)
+            );
+            filter: blur(12px);
+            animation: scanner 7s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes scanner {
+            0% {
+                transform: translateY(-30vh);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(120vh);
+                opacity: 0;
+            }
+        }
+
+        /* =========================================================
+           APP
+        ========================================================= */
+        .app-shell {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 460px;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            perspective: 1600px;
+        }
+
+        .screen {
+            display: none;
+            width: 100%;
+            height: 100%;
+            padding: calc(20px + var(--safe-top)) 18px calc(18px + var(--safe-bottom));
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            animation: screenFade 0.45s ease;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes screenFade {
+            from {
+                opacity: 0;
+                transform: translateY(8px) scale(0.985);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .top-bar {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            gap: 10px;
+            position: relative;
+            z-index: 20;
+        }
+
+        .left-actions,
+        .right-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* =========================================================
+           TITRES
+        ========================================================= */
+        .brand-title {
+            text-align: center;
+            margin: 6px 0 18px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .brand-main {
+            font-family: "Slash Signature", "Orbitron", sans-serif;
+            font-size: clamp(2.5rem, 7vw, 4rem);
+            line-height: 0.95;
+            color: var(--white-1);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-shadow:
+                0 0 8px rgba(255,255,255,0.18),
+                0 0 18px rgba(255,0,0,0.18),
+                0 0 36px rgba(255,0,0,0.22);
+            animation: undercoverPulse 3.4s ease-in-out infinite;
+            transform-style: preserve-3d;
+        }
+
+        .brand-sub {
+            margin-top: 10px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            letter-spacing: 0.35em;
+            color: rgba(255,255,255,0.78);
+            text-transform: uppercase;
+        }
+
+        @keyframes undercoverPulse {
+            0%, 100% {
+                transform: translateZ(0) rotateX(0deg) scale(1);
+                text-shadow:
+                    0 0 8px rgba(255,255,255,0.18),
+                    0 0 18px rgba(255,0,0,0.18),
+                    0 0 36px rgba(255,0,0,0.22);
+            }
+            25% {
+                transform: translateZ(10px) rotateX(2deg) scale(1.015);
+                text-shadow:
+                    0 0 10px rgba(255,255,255,0.22),
+                    0 0 24px rgba(255,30,45,0.28),
+                    0 0 50px rgba(255,30,45,0.26);
+            }
+            50% {
+                transform: translateZ(16px) rotateX(-2deg) scale(1.03);
+                text-shadow:
+                    0 0 12px rgba(255,255,255,0.26),
+                    0 0 30px rgba(255,30,45,0.35),
+                    0 0 65px rgba(255,30,45,0.3);
+            }
+            75% {
+                transform: translateZ(8px) rotateX(1deg) scale(1.018);
+                text-shadow:
+                    0 0 9px rgba(255,255,255,0.2),
+                    0 0 22px rgba(255,30,45,0.24),
+                    0 0 44px rgba(255,30,45,0.24);
+            }
+        }
+
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--white-1);
+            margin: 0 0 14px;
+        }
+
+        .section-caption {
+            font-size: 0.83rem;
+            color: rgba(255, 255, 255, 0.68);
+            margin-top: -4px;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        /* =========================================================
+           CARTES / PANELS
+        ========================================================= */
+        .glass-card {
+            position: relative;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)),
+                linear-gradient(180deg, rgba(38, 6, 8, 0.92), rgba(5, 5, 5, 0.88));
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-xl);
+            padding: 18px;
+            box-shadow: var(--shadow-panel);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+
+        .glass-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(135deg, rgba(255,255,255,0.08), transparent 35%),
+                radial-gradient(circle at 20% 0%, rgba(255,30,45,0.10), transparent 35%);
+            pointer-events: none;
+        }
+
+        .glass-card.red-accent {
+            border-color: var(--border-red);
+            box-shadow: var(--shadow-panel), var(--glow-red);
+        }
+
+        .floating-card {
+            animation: floatCard 5.5s ease-in-out infinite;
+        }
+
+        @keyframes floatCard {
+            0%, 100% {
+                transform: translateY(0px) rotateX(0deg);
+            }
+            50% {
+                transform: translateY(-4px) rotateX(1.2deg);
+            }
+        }
+
+        /* =========================================================
+           BOUTONS
+        ========================================================= */
+        button {
+            appearance: none;
+            border: none;
+            outline: none;
+            border-radius: 18px;
+            min-height: 54px;
+            padding: 15px 18px;
+            font-size: 0.98rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition:
+                transform var(--transition-fast),
+                box-shadow var(--transition-mid),
+                filter var(--transition-mid),
+                background var(--transition-mid),
+                color var(--transition-mid);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                120deg,
+                transparent 20%,
+                rgba(255,255,255,0.18) 45%,
+                transparent 70%
+            );
+            transform: translateX(-120%);
+            transition: transform 0.5s ease;
+            pointer-events: none;
+        }
+
+        button:hover::before,
+        button:focus-visible::before {
+            transform: translateX(120%);
+        }
+
+        button:active {
+            transform: translateY(2px) scale(0.97);
+        }
+
+        .btn-bounce {
+            animation: softBounce 2.6s ease-in-out infinite;
+        }
+
+        @keyframes softBounce {
+            0%, 100% { transform: translateY(0); }
+            6% { transform: translateY(-3px); }
+            12% { transform: translateY(0); }
+            18% { transform: translateY(-1px); }
+            24% { transform: translateY(0); }
+        }
+
+        .btn-primary {
+            background: linear-gradient(180deg, #ff4455 0%, #d90429 100%);
+            color: var(--white-1);
+            box-shadow:
+                0 10px 20px rgba(217, 4, 41, 0.25),
+                0 0 0 1px rgba(255,255,255,0.05) inset;
+        }
+
+        .btn-primary:hover,
+        .btn-primary:focus-visible {
+            box-shadow:
+                0 14px 28px rgba(217, 4, 41, 0.32),
+                0 0 18px rgba(255, 30, 45, 0.28);
+            filter: brightness(1.04);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+            color: var(--white-1);
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+
+        .btn-secondary:hover,
+        .btn-secondary:focus-visible {
+            background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.06));
+        }
+
+        .btn-white {
+            background: linear-gradient(180deg, #ffffff 0%, #e9e9e9 100%);
+            color: #111111;
+            box-shadow: 0 12px 24px rgba(255,255,255,0.08);
+        }
+
+        .btn-white:hover,
+        .btn-white:focus-visible {
+            filter: brightness(1.03);
+            transform: translateY(-1px);
+        }
+
+        .icon-btn {
+            width: 48px;
+            min-width: 48px;
+            height: 48px;
+            min-height: 48px;
+            border-radius: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 900;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04)),
+                rgba(0,0,0,0.45);
+            color: var(--white-1);
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: var(--shadow-deep);
+        }
+
+        .icon-btn:hover,
+        .icon-btn:focus-visible {
+            transform: translateY(-1px) scale(1.03);
+            box-shadow: var(--shadow-deep), var(--glow-red);
+            border-color: rgba(255, 30, 45, 0.28);
+        }
+
+        .icon-btn.hidden {
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* =========================================================
+           INPUTS
+        ========================================================= */
+        .input-wrap {
+            position: relative;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            min-height: 56px;
+            border-radius: 18px;
+            border: 1px solid rgba(255,255,255,0.08);
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015)),
+                rgba(0, 0, 0, 0.45);
+            color: var(--white-1);
+            padding: 16px 16px;
+            font-size: 1rem;
+            outline: none;
+            transition:
+                border-color var(--transition-mid),
+                box-shadow var(--transition-mid),
+                background var(--transition-mid),
+                transform var(--transition-fast);
+        }
+
+        input::placeholder {
+            color: rgba(255,255,255,0.35);
+        }
+
+        input:focus {
+            border-color: rgba(255, 30, 45, 0.45);
+            box-shadow: 0 0 0 3px rgba(255, 30, 45, 0.12);
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02)),
+                rgba(0,0,0,0.55);
+        }
+
+        .inline-add {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 10px;
+            align-items: stretch;
+        }
+
+        .settings-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .mini-card {
+            padding: 14px;
+            border-radius: 22px;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02)),
+                rgba(0,0,0,0.45);
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+        }
+
+        .mini-label {
+            display: block;
+            font-size: 0.72rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: rgba(255,255,255,0.72);
+        }
+
+        .mini-label.red {
+            color: var(--red-4);
+        }
+
+        .mini-label.white {
+            color: var(--white-2);
+        }
+
+        /* =========================================================
+           LISTE JOUEURS
+        ========================================================= */
+        .player-list {
+            margin-top: 16px;
+            max-height: 225px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .player-list::-webkit-scrollbar,
+        .vote-grid::-webkit-scrollbar,
+        .help-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .player-list::-webkit-scrollbar-thumb,
+        .vote-grid::-webkit-scrollbar-thumb,
+        .help-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.12);
+            border-radius: 999px;
+        }
+
+        .player-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            border-radius: 18px;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.025)),
+                rgba(0,0,0,0.38);
+            border: 1px solid rgba(255,255,255,0.08);
+            animation: playerSlideIn 0.35s ease;
+            box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+        }
+
+        @keyframes playerSlideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-10px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        .player-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.45rem;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03)),
+                rgba(255, 30, 45, 0.08);
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+        }
+
+        .player-name {
+            font-size: 1rem;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .remove-btn {
+            width: 36px;
+            min-width: 36px;
+            height: 36px;
+            min-height: 36px;
+            border-radius: 12px;
+            padding: 0;
+            font-size: 1rem;
+            font-weight: 900;
+            background: rgba(255, 255, 255, 0.06);
+            color: rgba(255,255,255,0.85);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .remove-btn:hover,
+        .remove-btn:focus-visible {
+            background: rgba(255, 30, 45, 0.18);
+            color: #fff;
+            border-color: rgba(255, 30, 45, 0.25);
+        }
+
+        /* =========================================================
+           PASS SCREEN
+        ========================================================= */
+        #pass-screen {
+            justify-content: center;
+            text-align: center;
+        }
+
+        .pass-wrap {
+            margin-top: auto;
+            margin-bottom: auto;
+        }
+
+        .player-spotlight {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            background:
+                radial-gradient(circle at 30% 20%, rgba(255,255,255,0.12), transparent 35%),
+                linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)),
+                rgba(255, 30, 45, 0.10);
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow:
+                inset 0 1px 0 rgba(255,255,255,0.06),
+                0 20px 45px rgba(0,0,0,0.35),
+                0 0 30px rgba(255,30,45,0.10);
+            animation: spotlightFloat 3.6s ease-in-out infinite;
+        }
+
+        @keyframes spotlightFloat {
+            0%, 100% { transform: translateY(0px) rotateZ(0deg); }
+            50% { transform: translateY(-6px) rotateZ(1deg); }
+        }
+
+        .turn-label {
+            text-transform: uppercase;
+            letter-spacing: 0.28em;
+            font-size: 0.78rem;
+            color: var(--red-5);
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .current-player-name {
+            font-size: clamp(2rem, 7vw, 3rem);
+            margin: 0;
+            line-height: 1;
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 0 0 18px rgba(255, 30, 45, 0.18);
+        }
+
+        .pass-tip {
+            margin-top: 16px;
+            color: rgba(255,255,255,0.66);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* =========================================================
+           REVEAL SCREEN
+        ========================================================= */
+        #reveal-screen {
+            padding-left: 0;
+            padding-right: 0;
+            padding-bottom: calc(16px + var(--safe-bottom));
+            justify-content: flex-end;
+        }
+
+        .reveal-top-tools {
+            position: absolute;
+            top: calc(16px + var(--safe-top));
+            left: 16px;
+            right: 16px;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .swipe-instruction {
+            position: absolute;
+            top: 16%;
+            left: 0;
+            right: 0;
+            z-index: 12;
+            text-align: center;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            pointer-events: none;
+        }
+
+        .swipe-icon {
+            font-size: 2.1rem;
+            margin-bottom: 10px;
+            animation: swipeHint 1.5s ease-in-out infinite;
+        }
+
+        @keyframes swipeHint {
+            0%, 100% { transform: translateY(0); opacity: 0.8; }
+            50% { transform: translateY(-10px); opacity: 1; }
+        }
+
+        .swipe-text {
+            font-size: 0.98rem;
+            line-height: 1.6;
+            color: rgba(255,255,255,0.85);
+            text-shadow: 0 2px 12px rgba(0,0,0,0.35);
+        }
+
+        .playing-card {
+            width: 90%;
+            height: 76vh;
+            margin: 0 auto 14px;
+            position: relative;
+            border-radius: 34px;
+            transform: translateY(85%);
+            transition: transform 0.1s linear;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform-style: preserve-3d;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01)),
+                linear-gradient(180deg, rgba(30, 0, 0, 0.86), rgba(5, 5, 5, 0.96));
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow:
+                0 -10px 50px rgba(0,0,0,0.8),
+                0 0 0 1px rgba(255,255,255,0.04) inset,
+                0 0 30px rgba(255, 30, 45, 0.15);
+            overflow: hidden;
+            touch-action: none;
+        }
+
+        .playing-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 0%, rgba(255,255,255,0.08), transparent 25%),
+                radial-gradient(circle at 80% 10%, rgba(255, 30, 45, 0.12), transparent 30%),
+                linear-gradient(135deg, rgba(255,255,255,0.04), transparent 40%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .playing-card.animating {
+            transition: transform 0.48s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .playing-card.revealed {
+            box-shadow:
+                0 -10px 50px rgba(0,0,0,0.8),
+                0 0 0 1px rgba(255,255,255,0.04) inset,
+                0 0 40px rgba(255, 30, 45, 0.22);
+        }
+
+        .card-back {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            border-radius: 34px;
+            background:
+                linear-gradient(135deg, rgba(255,255,255,0.05), transparent 30%),
+                repeating-linear-gradient(
+                    45deg,
+                    rgba(255,255,255,0.04) 0 10px,
+                    rgba(255,0,0,0.04) 10px 20px
+                ),
+                linear-gradient(180deg, #170607 0%, #090909 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .card-back-symbol {
+            font-size: 6rem;
+            filter: grayscale(0.3);
+            text-shadow: 0 0 25px rgba(255,30,45,0.25);
+            animation: questionGlow 2.8s ease-in-out infinite;
+        }
+
+        @keyframes questionGlow {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.88;
+            }
+            50% {
+                transform: scale(1.06);
+                opacity: 1;
+            }
+        }
+
+        .revealed .card-back {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.03);
+        }
+
+        .secret-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            text-align: center;
+            padding: 24px 20px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100%;
+        }
+
+        .reveal-avatar {
+            width: 92px;
+            height: 92px;
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.3rem;
+            margin-bottom: 14px;
+            background:
+                radial-gradient(circle at 30% 20%, rgba(255,255,255,0.14), transparent 35%),
+                rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow:
+                inset 0 1px 0 rgba(255,255,255,0.06),
+                0 12px 28px rgba(0,0,0,0.28);
+        }
+
+        .role-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 42px;
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 900;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.08);
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02)),
+                rgba(255, 30, 45, 0.16);
+            box-shadow: 0 10px 28px rgba(0,0,0,0.26);
+        }
+
+        .word-badge {
+            min-width: 78%;
+            max-width: 92%;
+            padding: 18px 16px;
+            border-radius: 24px;
+            font-size: clamp(2rem, 8vw, 3rem);
+            font-weight: 900;
+            color: #ffffff;
+            margin: 16px 0 14px;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03)),
+                linear-gradient(180deg, rgba(255, 30, 45, 0.18), rgba(0,0,0,0.2));
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow:
+                0 0 18px rgba(255, 30, 45, 0.18),
+                inset 0 1px 0 rgba(255,255,255,0.06);
+            text-shadow:
+                0 0 14px rgba(255, 30, 45, 0.26),
+                0 2px 8px rgba(0,0,0,0.4);
+            transform: translateZ(16px);
+        }
+
+        .secret-warning {
+            margin-top: 4px;
+            margin-bottom: 18px;
+            color: rgba(255,255,255,0.54);
+            font-size: 0.95rem;
+        }
+
+        .role-desc {
+            max-width: 86%;
+            margin: 0 auto 18px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: rgba(255,255,255,0.76);
+        }
+
+        /* =========================================================
+           VOTE SCREEN
+        ========================================================= */
+        #vote-screen {
+            overflow: hidden;
+        }
+
+        .vote-headline {
+            font-size: 1.2rem;
+            font-weight: 900;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .starter-info {
+            color: var(--red-5);
+            font-size: 0.84rem;
+            line-height: 1.5;
+            margin-bottom: 18px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+
+        .vote-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            overflow-y: auto;
+            padding-bottom: 18px;
+            margin-bottom: 14px;
+        }
+
+        .player-card {
+            position: relative;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)),
+                rgba(0,0,0,0.44);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 22px;
+            padding: 18px 12px;
+            text-align: center;
+            transition:
+                transform var(--transition-mid),
+                box-shadow var(--transition-mid),
+                border-color var(--transition-mid),
+                background var(--transition-mid),
+                opacity var(--transition-mid);
+            box-shadow: 0 12px 26px rgba(0,0,0,0.22);
+            overflow: hidden;
+        }
+
+        .player-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05), transparent 35%);
+            pointer-events: none;
+        }
+
+        .player-card:hover {
+            transform: translateY(-3px) scale(1.015);
+            box-shadow: 0 20px 36px rgba(0,0,0,0.28), 0 0 20px rgba(255, 30, 45, 0.12);
+            border-color: rgba(255, 30, 45, 0.22);
+        }
+
+        .player-card-avatar {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .player-card-name {
+            font-weight: 800;
+            font-size: 1rem;
+            margin-bottom: 6px;
+        }
+
+        .player-card-role {
+            font-size: 0.72rem;
+            min-height: 1em;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .player-card.eliminated {
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)),
+                rgba(80, 8, 14, 0.65);
+            border-color: rgba(255, 30, 45, 0.3);
+            opacity: 0.78;
+            box-shadow:
+                0 12px 26px rgba(0,0,0,0.28),
+                0 0 18px rgba(255, 30, 45, 0.12);
+        }
+
+        /* =========================================================
+           MODAL AIDE
+        ========================================================= */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(0, 0, 0, 0.62);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            animation: fadeOverlay 0.25s ease;
+        }
+
+        @keyframes fadeOverlay {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 430px;
+            max-height: 88vh;
+            overflow: hidden;
+            border-radius: 30px;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)),
+                linear-gradient(180deg, rgba(35, 8, 10, 0.96), rgba(5, 5, 5, 0.96));
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow:
+                0 24px 70px rgba(0,0,0,0.52),
+                0 0 28px rgba(255, 30, 45, 0.12);
+            transform: translateY(8px) scale(0.98);
+            animation: modalIn 0.28s ease forwards;
+        }
+
+        @keyframes modalIn {
+            to {
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 18px 18px 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .modal-title {
+            margin: 0;
+            font-size: 1.05rem;
+            font-weight: 900;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .help-scroll {
+            max-height: calc(88vh - 78px);
+            overflow-y: auto;
+            padding: 18px;
+        }
+
+        .help-block {
+            margin-bottom: 16px;
+            padding: 16px;
+            border-radius: 22px;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02)),
+                rgba(0,0,0,0.28);
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .help-block h3 {
+            margin: 0 0 10px;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .help-block p,
+        .help-block li {
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: rgba(255,255,255,0.82);
+        }
+
+        .help-block ul,
+        .help-block ol {
+            margin: 0;
+            padding-left: 18px;
+        }
+
+        .role-chip-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .role-chip {
+            border-radius: 18px;
+            padding: 14px;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)),
+                rgba(0,0,0,0.28);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .role-chip strong {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+
+        /* =========================================================
+           FOOTER ACTIONS
+        ========================================================= */
+        .footer-stack {
+            margin-top: auto;
+            display: grid;
+            gap: 12px;
+        }
+
+        /* =========================================================
+           STATUS CHIPS
+        ========================================================= */
+        .tiny-hint {
+            margin-top: 10px;
+            text-align: center;
+            color: rgba(255,255,255,0.55);
+            font-size: 0.78rem;
+            letter-spacing: 0.04em;
+            line-height: 1.5;
+        }
+
+        .counter-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.08);
+            color: rgba(255,255,255,0.85);
+        }
+
+        /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+        @media (max-width: 400px) {
+            .screen {
+                padding-left: 14px;
+                padding-right: 14px;
+            }
+
+            .playing-card {
+                width: 92%;
+            }
+
+            .word-badge {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (min-width: 700px) {
+            .app-shell {
+                max-width: 500px;
+            }
+        }
+
+        /* =========================================================
+           ACCESSIBILITY / FALLBACK ANIMATIONS
+        ========================================================= */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- BACKGROUND -->
+    <div class="city-bg" aria-hidden="true">
+        <div class="city-grid"></div>
+        <div class="city-haze"></div>
+
+        <div class="city-skyline">
+            <div class="building-layer layer-back" id="layer-back"></div>
+            <div class="building-layer layer-mid" id="layer-mid"></div>
+            <div class="building-layer layer-front" id="layer-front"></div>
+        </div>
+
+        <div class="city-floor-glow"></div>
+        <div class="scanline"></div>
+    </div>
+
+    <div class="app-shell">
+        <!-- SETUP SCREEN -->
+        <section id="setup-screen" class="screen active">
+            <div class="top-bar">
+                <div class="left-actions">
+                    <div class="counter-chip" id="player-count-chip">👥 0 / 12</div>
+                </div>
+
+                <div class="right-actions">
+                    <button class="icon-btn" id="help-open-btn" aria-label="Ouvrir l'aide">?</button>
+                </div>
+            </div>
+
+            <div class="brand-title">
+                <div class="brand-main">UNDERCOVER</div>
+                <div class="brand-sub">Red City Edition</div>
+            </div>
+
+            <div class="glass-card red-accent floating-card">
+                <h2 class="section-title">Configuration</h2>
+                <p class="section-caption">
+                    Ajoute les joueurs, règle le nombre d’Undercover et de Mr. White, puis lance la partie.
+                </p>
+
+                <div class="inline-add">
+                    <div class="input-wrap">
+                        <input
+                            type="text"
+                            id="p-name"
+                            placeholder="Nom du joueur..."
+                            maxlength="20"
+                            onkeypress="if(event.key==='Enter') addP()"
+                        />
+                    </div>
+
+                    <button
+                        class="btn-secondary btn-bounce"
+                        onclick="addP()"
+                        type="button"
+                    >
+                        + Ajouter
+                    </button>
+                </div>
+
+                <div id="p-list" class="player-list"></div>
+            </div>
+
+            <div class="settings-row">
+                <div class="mini-card">
+                    <label class="mini-label white" for="n-und">Undercovers</label>
+                    <input type="number" id="n-und" value="1" min="1" max="10" />
+                </div>
+
+                <div class="mini-card">
+                    <label class="mini-label red" for="n-wh">Mr. White</label>
+                    <input type="number" id="n-wh" value="0" min="0" max="10" />
+                </div>
+            </div>
+
+            <div class="footer-stack">
+                <button class="btn-primary btn-bounce" onclick="start()" type="button">
+                    Commencer la partie
+                </button>
+            </div>
+
+            <div class="tiny-hint">
+                Minimum 3 joueurs · maximum 12 joueurs
+            </div>
+        </section>
+
+        <!-- PASS SCREEN -->
+        <section id="pass-screen" class="screen">
+            <div class="top-bar">
+                <div class="left-actions">
+                    <button class="icon-btn hidden" aria-hidden="true">←</button>
+                </div>
+
+                <div class="right-actions">
+                    <button class="icon-btn" onclick="openHelp()" aria-label="Ouvrir l'aide">?</button>
+                </div>
+            </div>
+
+            <div class="pass-wrap">
+                <div class="player-spotlight" id="p-avatar-pass">👤</div>
+                <div class="turn-label">C’est au tour de</div>
+                <h2 class="current-player-name" id="current-player-name">...</h2>
+                <p class="pass-tip">
+                    Passe le téléphone à cette personne, puis laisse-la révéler son rôle en toute discrétion.
+                </p>
+            </div>
+
+            <div class="footer-stack">
+                <button class="btn-primary btn-bounce" onclick="goReveal()" type="button">
+                    Prêt à voir ?
+                </button>
+            </div>
+        </section>
+
+        <!-- REVEAL SCREEN -->
+        <section id="reveal-screen" class="screen">
+            <div class="reveal-top-tools">
+                <button class="icon-btn" onclick="backToSetup()" aria-label="Revenir en arrière">←</button>
+                <button class="icon-btn" onclick="openHelp()" aria-label="Ouvrir l'aide">?</button>
+            </div>
+
+            <div id="swipe-instruction" class="swipe-instruction">
+                <div class="swipe-icon">👆</div>
+                <div class="swipe-text">
+                    Glisse la carte vers le haut<br />
+                    pour révéler ton rôle
+                </div>
+            </div>
+
+            <div class="playing-card" id="swipe-card">
+                <div class="card-back">
+                    <div class="card-back-symbol">❓</div>
+                </div>
+
+                <div class="secret-content">
+                    <div class="reveal-avatar" id="p-avatar-reveal">👤</div>
+                    <div class="role-badge" id="p-role-reveal">CIVIL</div>
+                    <div class="word-badge" id="secret-word">MOT</div>
+                    <p class="role-desc" id="role-description">
+                        Observe ton mot en secret, mémorise-le, puis rends le téléphone.
+                    </p>
+                    <p class="secret-warning">Ne montre pas cet écran.</p>
+                    <button class="btn-white btn-bounce" onclick="next()" type="button">
+                        J’ai compris
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VOTE SCREEN -->
+        <section id="vote-screen" class="screen">
+            <div class="top-bar">
+                <div class="left-actions">
+                    <div class="counter-chip" id="alive-count-chip">🎯 Vote</div>
+                </div>
+
+                <div class="right-actions">
+                    <button class="icon-btn" onclick="openHelp()" aria-label="Ouvrir l'aide">?</button>
+                </div>
+            </div>
+
+            <div class="glass-card red-accent" style="margin-bottom: 14px;">
+                <div class="vote-headline">Élimination</div>
+                <div class="starter-info" id="starter-info">
+                    Ordre de parole...
+                </div>
+            </div>
+
+            <div class="vote-grid" id="grid"></div>
+
+            <div class="footer-stack">
+                <button
+                    class="btn-secondary"
+                    onclick="location.reload()"
+                    type="button"
+                >
+                    Nouvelle partie
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- MODAL AIDE -->
+    <div class="modal-overlay" id="help-modal" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h2 class="modal-title">Règles & rôles</h2>
+                <button class="icon-btn" onclick="closeHelp()" aria-label="Fermer l'aide">✕</button>
+            </div>
+
+            <div class="help-scroll">
+                <div class="help-block">
+                    <h3>But du jeu</h3>
+                    <p>
+                        Tous les joueurs reçoivent un rôle secret. La plupart sont des <strong>Civils</strong> avec un mot commun.
+                        Les <strong>Undercovers</strong> ont un mot proche mais différent. Les <strong>Mr. White</strong> n’ont aucun mot.
+                        Le but est de discuter, de semer le doute, puis de trouver les imposteurs avant d’être éliminé.
+                    </p>
+                </div>
+
+                <div class="help-block">
+                    <h3>Les rôles</h3>
+
+                    <div class="role-chip-row">
+                        <div class="role-chip">
+                            <strong>Civil</strong>
+                            Tu connais le mot principal. Pendant la discussion, donne des indices subtils pour aider les autres civils
+                            sans révéler directement le mot.
+                        </div>
+
+                        <div class="role-chip">
+                            <strong>Undercover</strong>
+                            Tu reçois un mot proche de celui des civils, mais différent. Ton objectif est de te fondre dans le groupe
+                            sans te faire repérer.
+                        </div>
+
+                        <div class="role-chip">
+                            <strong>Mr. White</strong>
+                            Tu n’as aucun mot. Tu dois improviser, écouter les autres et paraître crédible pour survivre.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="help-block">
+                    <h3>Déroulement</h3>
+                    <ol>
+                        <li>Ajoutez tous les joueurs et choisissez le nombre d’Undercovers et de Mr. White.</li>
+                        <li>Chaque joueur prend le téléphone à son tour et révèle discrètement son rôle.</li>
+                        <li>Une fois tous les rôles vus, les joueurs parlent chacun leur tour pour donner un indice.</li>
+                        <li>Après discussion, votez pour éliminer le joueur le plus suspect.</li>
+                        <li>Le joueur éliminé révèle son identité.</li>
+                    </ol>
+                </div>
+
+                <div class="help-block">
+                    <h3>Conseils</h3>
+                    <ul>
+                        <li>Ne donne pas un indice trop évident, sinon tu révèles le mot.</li>
+                        <li>Évite les indices trop vagues, sinon tu paraîtras suspect.</li>
+                        <li>Observe les hésitations, répétitions ou incohérences des autres joueurs.</li>
+                        <li>Mr. White doit surtout analyser le ton de la conversation pour improviser intelligemment.</li>
+                    </ul>
+                </div>
+
+                <div class="help-block">
+                    <h3>Note</h3>
+                    <p>
+                        Le concept original du jeu est conservé ici : ajout des joueurs, distribution secrète des rôles,
+                        révélation individuelle, puis écran de vote. L’interface a seulement été modernisée.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           DONNÉES GLOBALES
+        ========================================================= */
+        let players = [];
+        let roles = [];
+        let currentIdx = 0;
+        let setupSnapshot = null;
+
+        const avatars = [
+            "👨‍🚀", "👻", "🤖", "🐶", "🐱", "🦁",
+            "🦊", "🐼", "🐨", "🦄", "🐲", "🐱‍👤"
+        ];
+
+        const pairs = [
+            ["Chien", "Chat"],
+            ["Avion", "Hélicoptère"],
+            ["Forêt", "Jungle"],
+            ["Pizza", "Burger"],
+            ["Mer", "Océan"],
+            ["Lune", "Soleil"],
+            ["Miroir", "Vitre"],
+            ["Coussin", "Oreiller"],
+            ["Savon", "Shampoing"],
+            ["Chocolat", "Nutella"],
+            ["Montagne", "Colline"],
+            ["Vélo", "Moto"],
+            ["Livre", "Magazine"],
+            ["Crayon", "Stylo"],
+            ["Guitare", "Piano"],
+            ["Paris", "Londres"],
+            ["iPhone", "Samsung"],
+            ["YouTube", "Netflix"],
+            ["Coca", "Pepsi"],
+            ["Tennis", "Ping-pong"],
+            ["Bière", "Vin"],
+            ["Café", "Thé"],
+            ["Or", "Argent"],
+            ["Neige", "Glace"],
+            ["Feu", "Fumée"],
+            ["Voiture", "Camion"],
+            ["Docteur", "Infirmier"],
+            ["Rose", "Tulipe"],
+            ["Plage", "Désert"],
+            ["Train", "Métro"],
+            ["Bateau", "Yacht"],
+            ["Téléphone", "Tablette"],
+            ["Pomme", "Poire"],
+            ["Banane", "Mangue"],
+            ["Riz", "Pâtes"],
+            ["Boulangerie", "Pâtisserie"],
+            ["Chaussure", "Botte"],
+            ["Lac", "Rivière"],
+            ["Lion", "Tigre"],
+            ["Hiver", "Automne"]
+        ];
+
+        /* =========================================================
+           SKYLINE DYNAMIQUE
+        ========================================================= */
+        function generateSkyline(layerId, count, minH, maxH) {
+            const layer = document.getElementById(layerId);
+            if (!layer) return;
+
+            let html = "";
+            for (let i = 0; i < count; i++) {
+                const h = rand(minH, maxH);
+                const radius = rand(0, 8);
+                html += `
+                    <div class="building" style="
+                        height:${h}%;
+                        border-top-left-radius:${radius}px;
+                        border-top-right-radius:${radius}px;
+                    "></div>
+                `;
+            }
+            layer.innerHTML = html;
+        }
+
+        function initSkyline() {
+            generateSkyline("layer-back", 18, 26, 68);
+            generateSkyline("layer-mid", 22, 22, 80);
+            generateSkyline("layer-front", 28, 18, 92);
+        }
+
+        function rand(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        /* =========================================================
+           UTILITAIRES
+        ========================================================= */
+        function byId(id) {
+            return document.getElementById(id);
+        }
+
+        function showS(id) {
+            document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+            byId(id).classList.add("active");
+        }
+
+        function updatePlayerCountChip() {
+            const chip = byId("player-count-chip");
+            if (chip) {
+                chip.textContent = `👥 ${players.length} / 12`;
+            }
+        }
+
+        function updateAliveCountChip() {
+            const alive = roles.filter((p) => !p.elim).length;
+            const total = roles.length;
+            const chip = byId("alive-count-chip");
+            if (chip) {
+                chip.textContent = `🎯 ${alive} / ${total} actifs`;
+            }
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        /* =========================================================
+           JOUEURS
+        ========================================================= */
+        function addP() {
+            const input = byId("p-name");
+            const name = input.value.trim();
+
+            if (!name) {
+                alert("Entre un nom de joueur.");
+                return;
+            }
+
+            if (players.length >= 12) {
+                alert("Maximum 12 joueurs.");
+                return;
+            }
+
+            const exists = players.some((p) => p.name.toLowerCase() === name.toLowerCase());
+            if (exists) {
+                alert("Ce nom est déjà utilisé.");
+                return;
+            }
+
+            players.push({
+                name,
+                avatar: avatars[players.length % avatars.length]
+            });
+
+            input.value = "";
+            renderList();
+            updatePlayerCountChip();
+        }
+
+        function removeP(index) {
+            players.splice(index, 1);
+
+            players = players.map((p, i) => ({
+                ...p,
+                avatar: avatars[i % avatars.length]
+            }));
+
+            renderList();
+            updatePlayerCountChip();
+        }
+
+        function renderList() {
+            const list = byId("p-list");
+
+            if (players.length === 0) {
+                list.innerHTML = `
+                    <div class="player-row" style="justify-content:center; color:rgba(255,255,255,0.6);">
+                        Aucun joueur ajouté
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = players.map((p, i) => `
+                <div class="player-row">
+                    <div class="player-meta">
+                        <span class="avatar">${p.avatar}</span>
+                        <span class="player-name">${escapeHtml(p.name)}</span>
+                    </div>
+                    <button class="remove-btn" type="button" onclick="removeP(${i})" aria-label="Supprimer ${escapeHtml(p.name)}">✕</button>
+                </div>
+            `).join("");
+        }
+
+        /* =========================================================
+           AIDE / MODAL
+        ========================================================= */
+        function openHelp() {
+            const modal = byId("help-modal");
+            modal.classList.add("active");
+            modal.setAttribute("aria-hidden", "false");
+        }
+
+        function closeHelp() {
+            const modal = byId("help-modal");
+            modal.classList.remove("active");
+            modal.setAttribute("aria-hidden", "true");
+        }
+
+        byId("help-modal").addEventListener("click", (e) => {
+            if (e.target.id === "help-modal") {
+                closeHelp();
+            }
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                closeHelp();
+            }
+        });
+
+        /* =========================================================
+           LOGIQUE DE PARTIE
+        ========================================================= */
+        function start() {
+            if (players.length < 3) {
+                alert("Il faut au moins 3 joueurs.");
+                return;
+            }
+
+            const nU = parseInt(byId("n-und").value, 10);
+            const nW = parseInt(byId("n-wh").value, 10);
+
+            if (Number.isNaN(nU) || Number.isNaN(nW)) {
+                alert("Vérifie les nombres de rôles.");
+                return;
+            }
+
+            if (nU < 1) {
+                alert("Il faut au moins 1 Undercover.");
+                return;
+            }
+
+            if (nW < 0) {
+                alert("Le nombre de Mr. White ne peut pas être négatif.");
+                return;
+            }
+
+            if (nU + nW >= players.length) {
+                alert("Il faut laisser au moins 1 Civil.");
+                return;
+            }
+
+            setupSnapshot = {
+                players: JSON.parse(JSON.stringify(players)),
+                nU,
+                nW
+            };
+
+            const pair = pairs[Math.floor(Math.random() * pairs.length)];
+            const reverse = Math.random() > 0.5;
+
+            const civilWord = reverse ? pair[0] : pair[1];
+            const undercoverWord = reverse ? pair[1] : pair[0];
+
+            let generatedRoles = [];
+
+            for (let i = 0; i < nU; i++) {
+                generatedRoles.push({
+                    t: "Undercover",
+                    w: undercoverWord
+                });
+            }
+
+            for (let i = 0; i < nW; i++) {
+                generatedRoles.push({
+                    t: "Mr. White",
+                    w: "MR. WHITE"
+                });
+            }
+
+            while (generatedRoles.length < players.length) {
+                generatedRoles.push({
+                    t: "Civil",
+                    w: civilWord
+                });
+            }
+
+            generatedRoles = shuffleArray(generatedRoles);
+
+            roles = players.map((p, i) => ({
+                ...p,
+                ...generatedRoles[i],
+                elim: false
+            }));
+
+            currentIdx = 0;
+            showPass();
+        }
+
+        function showPass() {
+            const p = roles[currentIdx];
+            byId("current-player-name").innerText = p.name;
+            byId("p-avatar-pass").innerText = p.avatar;
+            showS("pass-screen");
+        }
+
+        function getRoleDescription(roleType) {
+            if (roleType === "Civil") {
+                return "Tu es un Civil. Ton mot est partagé avec la majorité. Donne un indice subtil sans révéler directement le mot.";
+            }
+
+            if (roleType === "Undercover") {
+                return "Tu es Undercover. Ton mot ressemble à celui des civils, mais il est différent. Reste crédible et discret.";
+            }
+
+            if (roleType === "Mr. White") {
+                return "Tu es Mr. White. Tu n’as aucun mot. Écoute, improvise et essaie de survivre sans te faire démasquer.";
+            }
+
+            return "Observe ton mot en secret, mémorise-le, puis rends le téléphone.";
+        }
+
+        function goReveal() {
+            const p = roles[currentIdx];
+
+            byId("secret-word").innerText = p.w;
+            byId("p-avatar-reveal").innerText = p.avatar;
+            byId("p-role-reveal").innerText = p.t.toUpperCase();
+            byId("role-description").innerText = getRoleDescription(p.t);
+
+            resetCardState();
+            showS("reveal-screen");
+        }
+
+        function resetCardState() {
+            const card = byId("swipe-card");
+            card.classList.remove("revealed", "animating");
+            card.style.transform = "translateY(85%)";
+            byId("swipe-instruction").style.opacity = "1";
+            byId("swipe-instruction").style.transform = "translateY(0)";
+        }
+
+        function next() {
+            currentIdx++;
+
+            if (currentIdx < roles.length) {
+                showPass();
+            } else {
+                showVote();
+            }
+        }
+
+        function showVote() {
+            const starter = roles[Math.floor(Math.random() * roles.length)].name;
+
+            byId("starter-info").innerText =
+                `Ordre de parole : commencez par ${starter.toUpperCase()}`;
+
+            const grid = byId("grid");
+            grid.innerHTML = roles.map((p, i) => `
+                <div class="player-card ${p.elim ? "eliminated" : ""}" onclick="elim(${i})">
+                    <div class="player-card-avatar">${p.avatar}</div>
+                    <div class="player-card-name">${escapeHtml(p.name)}</div>
+                    <div class="player-card-role">${p.elim ? escapeHtml(p.t) : ""}</div>
+                </div>
+            `).join("");
+
+            updateAliveCountChip();
+            showS("vote-screen");
+        }
+
+        function elim(i) {
+            if (roles[i].elim) return;
+
+            const confirmed = confirm(`Éliminer ${roles[i].name} ?`);
+            if (!confirmed) return;
+
+            roles[i].elim = true;
+            showVote();
+        }
+
+        function backToSetup() {
+            const wantsBack = confirm(
+                "Revenir à la configuration ? Tu pourras corriger les joueurs ou les rôles avant de relancer une partie."
+            );
+
+            if (!wantsBack) return;
+
+            if (setupSnapshot) {
+                players = JSON.parse(JSON.stringify(setupSnapshot.players));
+                byId("n-und").value = setupSnapshot.nU;
+                byId("n-wh").value = setupSnapshot.nW;
+            }
+
+            renderList();
+            updatePlayerCountChip();
+            showS("setup-screen");
+        }
+
+        /* =========================================================
+           GESTION DU SWIPE CARTE
+        ========================================================= */
+        const card = byId("swipe-card");
+        let startY = 0;
+        let currentY = 0;
+        let isTouching = false;
+
+        card.addEventListener("touchstart", (e) => {
+            if (!e.touches || !e.touches.length) return;
+            isTouching = true;
+            startY = e.touches[0].clientY;
+            currentY = startY;
+            card.classList.remove("animating");
+        }, { passive: true });
+
+        card.addEventListener("touchmove", (e) => {
+            if (!isTouching || !e.touches || !e.touches.length) return;
+
+            currentY = e.touches[0].clientY;
+            const deltaY = currentY - startY;
+
+            if (deltaY < 0) {
+                const movePercent = 85 + (deltaY / window.innerHeight) * 100;
+                const clamped = Math.max(0, movePercent);
+
+                card.style.transform = `translateY(${clamped}%)`;
+
+                const instructionOpacity = Math.max(0, Math.min(1, (clamped - 18) / 60));
+                byId("swipe-instruction").style.opacity = String(instructionOpacity);
+                byId("swipe-instruction").style.transform = `translateY(${(85 - clamped) * 0.2}px)`;
+            }
+        }, { passive: true });
+
+        card.addEventListener("touchend", (e) => {
+            card.classList.add("animating");
+            isTouching = false;
+
+            const endY = e.changedTouches && e.changedTouches.length
+                ? e.changedTouches[0].clientY
+                : currentY;
+
+            if (startY - endY > 150) {
+                card.style.transform = "translateY(0%)";
+                card.classList.add("revealed");
+                byId("swipe-instruction").style.opacity = "0";
+            } else {
+                card.style.transform = "translateY(85%)";
+                byId("swipe-instruction").style.opacity = "1";
+                byId("swipe-instruction").style.transform = "translateY(0)";
+            }
+        }, { passive: true });
+
+        card.addEventListener("touchcancel", () => {
+            card.classList.add("animating");
+            isTouching = false;
+            card.style.transform = "translateY(85%)";
+            byId("swipe-instruction").style.opacity = "1";
+            byId("swipe-instruction").style.transform = "translateY(0)";
+        }, { passive: true });
+
+        /* =========================================================
+           SUPPORT SOURIS POUR TEST ORDINATEUR
+        ========================================================= */
+        let mouseDown = false;
+
+        card.addEventListener("mousedown", (e) => {
+            mouseDown = true;
+            isTouching = true;
+            startY = e.clientY;
+            currentY = startY;
+            card.classList.remove("animating");
+        });
+
+        window.addEventListener("mousemove", (e) => {
+            if (!mouseDown || !isTouching) return;
+
+            currentY = e.clientY;
+            const deltaY = currentY - startY;
+
+            if (deltaY < 0) {
+                const movePercent = 85 + (deltaY / window.innerHeight) * 100;
+                const clamped = Math.max(0, movePercent);
+
+                card.style.transform = `translateY(${clamped}%)`;
+
+                const instructionOpacity = Math.max(0, Math.min(1, (clamped - 18) / 60));
+                byId("swipe-instruction").style.opacity = String(instructionOpacity);
+                byId("swipe-instruction").style.transform = `translateY(${(85 - clamped) * 0.2}px)`;
+            }
+        });
+
+        window.addEventListener("mouseup", (e) => {
+            if (!mouseDown) return;
+
+            mouseDown = false;
+            isTouching = false;
+            card.classList.add("animating");
+
+            const endY = e.clientY;
+
+            if (startY - endY > 150) {
+                card.style.transform = "translateY(0%)";
+                card.classList.add("revealed");
+                byId("swipe-instruction").style.opacity = "0";
+            } else {
+                card.style.transform = "translateY(85%)";
+                byId("swipe-instruction").style.opacity = "1";
+                byId("swipe-instruction").style.transform = "translateY(0)";
+            }
+        });
+
+        /* =========================================================
+           INIT
+        ========================================================= */
+        function init() {
+            initSkyline();
+            renderList();
+            updatePlayerCountChip();
+        }
+
+        init();
+    </script>
+</body>
+</html>
